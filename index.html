@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christea Services · Invitations digitales et communication visuelle à Cotonou</title>
-<meta name="description" content="Christea Services, à Cotonou : invitations digitales animées reliées à WhatsApp, et communication visuelle (affiches, flyers, statuts, cartes de visite).">
+<title>Christea Services · Invitations, visuels et décoration à Cotonou</title>
+<meta name="description" content="Christea Services, à Cotonou : invitations digitales animées reliées à WhatsApp, et Christea Visuels, communication visuelle (affiches, flyers, statuts, cartes de visite).">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Christea Services · Invitations digitales et communication visuelle">
-<meta property="og:description" content="Invitations digitales animées avec confirmations sur WhatsApp, et communication visuelle. Cotonou, Bénin.">
+<meta property="og:title" content="Christea Services · Invitations, visuels et décoration">
+<meta property="og:description" content="Invitations digitales animées avec confirmations sur WhatsApp, et visuels avec Christea Visuels. Cotonou, Bénin.">
 <meta property="og:url" content="https://ashley2628.github.io/christea-services/">
 <meta property="og:locale" content="fr_FR">
 <meta name="theme-color" content="#14070C">
@@ -123,7 +123,7 @@ input[type=date]{color-scheme:dark}
 .inv{padding:96px 0;background:radial-gradient(900px 520px at 78% 30%,rgba(140,28,58,.45),transparent 70%),var(--night)}
 
 /* Pôles de services */
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:54px}
 @media(max-width:900px){.svc{grid-template-columns:1fr}}
 .svc-card{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:linear-gradient(160deg,rgba(58,20,36,.85),rgba(36,16,26,.85));display:flex;flex-direction:column;gap:12px}
 .svc-card.main{background:linear-gradient(140deg,#8C1C3A,#3A1424 70%)}
@@ -295,6 +295,8 @@ input[type=date]{color-scheme:dark}
 .seal p{font:500 15px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
 .seal p b{display:block;font:44px/1.1 var(--script);letter-spacing:0;text-transform:none;color:var(--champagne);margin:6px 0}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.trio{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.trio{grid-template-columns:1fr}}
 @media(max-width:560px){.duo{grid-template-columns:1fr}}
 .duo div{border:1px solid var(--line);border-radius:16px;padding:18px}
 .duo b{font:600 20px/1.2 var(--display);display:block;margin-bottom:8px}
@@ -351,7 +353,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="wrap nav">
     <a class="logo" href="#accueil"><span class="mono">C</span><span><b>Christea</b><small>Services</small></span></a>
     <nav class="links" aria-label="Navigation principale">
-      <a href="#pole">Nos services</a><a href="#invitations">Invitations</a><a href="#tarifs">Tarifs</a><a href="#visuel">Visuels</a><a href="#apropos">À propos</a><a href="#faq">Questions</a>
+      <a href="#pole">Nos services</a><a href="#invitations">Invitations</a><a href="#visuel">Visuels</a><a href="#deco">Décorations</a><a href="#apropos">À propos</a><a href="#faq">Questions</a>
     </nav>
     <a class="btn btn-gold" href="#commander">Nous écrire</a>
   </div>
@@ -362,7 +364,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="wrap hero-co">
     <p class="eyebrow">Christea Services · Cotonou, Bénin</p>
     <h1>Vos événements et votre image, <span class="s">sublimés</span>.</h1>
-    <p class="lede">Christea Services accompagne les particuliers, les familles, les associations, les églises et les petits commerces dans leur communication : invitations digitales animées, visuels et supports pour vos événements et votre activité.</p>
+    <p class="lede">Christea Services accompagne les particuliers, les familles, les associations, les églises et les petits commerces dans leur communication : invitations digitales animées, visuels, décoration d'événements, pour vos cérémonies comme pour votre activité.</p>
     <div class="cta">
       <a class="btn btn-gold" href="#pole">Découvrir nos services</a>
       <a class="btn btn-ghost" href="#commander">Demander un devis</a>
@@ -392,10 +394,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <div class="svc-card">
         <span class="tag">Sur devis</span>
         <svg class="ic" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>
-        <h3>Communication visuelle</h3>
+        <h3>Christea Visuels</h3>
         <p>Des supports soignés pour vos événements, votre activité ou votre église, prêts à imprimer ou à partager.</p>
         <ul><li>Affiches et flyers</li><li>Visuels de statut WhatsApp</li><li>Cartes de visite digitales</li></ul>
         <a class="btn btn-ghost" href="#visuel">Découvrir</a>
+      </div>
+      <div class="svc-card">
+        <span class="tag">Sur devis · avec Adora Décor</span>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3c2 3 5 4 5 8a5 5 0 0 1-10 0c0-4 3-5 5-8z"/><path d="M12 21v-5"/><path d="M8 21h8"/></svg>
+        <h3>Christea Décorations</h3>
+        <p>La décoration de vos cérémonies, assortie à votre invitation, réalisée avec notre partenaire Adora Décor.</p>
+        <ul><li>Mariage, dot, anniversaire, baptême</li><li>Thème et couleurs assortis à votre invitation</li><li>Un seul interlocuteur, de l'invitation à la salle</li></ul>
+        <a class="btn btn-ghost" href="#deco">Découvrir</a>
       </div>
       <div class="svc-card soon">
         <span class="tag">Bientôt</span>
@@ -618,7 +628,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <section id="visuel">
   <div class="wrap">
-    <p class="eyebrow">Communication visuelle · un service de Christea Services</p>
+    <p class="eyebrow">Christea Visuels · un service de Christea Services</p>
     <h2 class="h2">Des visuels qui <em>donnent envie.</em></h2>
     <p class="lede">Pour annoncer un événement, présenter votre activité ou animer votre statut : des supports soignés, adaptés à WhatsApp, aux réseaux sociaux et à l'impression.</p>
     <div class="vis">
@@ -631,11 +641,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </section>
 
-<section id="apropos" style="background:var(--velvet)">
+<section id="deco" style="background:var(--velvet)">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Christea Décorations · un service de Christea Services</p>
+      <h2 class="h2">Votre salle, <em>à l'image de votre invitation.</em></h2>
+      <p class="lede">Vos invités découvrent un thème sur l'invitation : ils le retrouvent le jour J. Christea Décorations prend en charge la décoration de votre cérémonie, réalisée avec notre partenaire Adora Décor.</p>
+      <ul class="feat">
+        <li><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg><div><b>Un thème cohérent</b><span>Couleurs, motifs et ambiance repris de l'invitation jusqu'à la salle.</span></div></li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><div><b>Un seul interlocuteur</b><span>Vous parlez à Christea, nous coordonnons avec Adora Décor.</span></div></li>
+        <li><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><div><b>Devis sur mesure</b><span>Selon la salle, le nombre d'invités et le thème choisi.</span></div></li>
+      </ul>
+      <div class="cta"><a class="btn btn-gold" href="#commander" id="toDeco">Demander un devis décoration</a></div>
+    </div>
+    <div class="seal">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#E6C48E" stroke-opacity=".6"/><circle cx="100" cy="100" r="86" fill="none" stroke="#E6C48E" stroke-opacity=".35" stroke-dasharray="2 6"/><g fill="#E6C48E"><circle cx="100" cy="4" r="3"/><circle cx="196" cy="100" r="3"/><circle cx="100" cy="196" r="3"/><circle cx="4" cy="100" r="3"/></g></svg>
+      <p>Réalisé avec<b>Adora</b>Décor</p>
+    </div>
+  </div>
+</section>
+
+<section id="apropos" >
   <div class="wrap about">
     <p class="eyebrow">À propos</p>
     <h2 class="h2">Christea Services, <em>à Cotonou.</em></h2>
-    <p class="lede">Christea Services est une entreprise de services de communication basée à Cotonou, fondée et dirigée par Ashley ATIGLI. Elle regroupe Christea Invitations et un service de communication visuelle, et proposera d'autres services au fil de son développement.</p>
+    <p class="lede">Christea Services est une entreprise de services de communication basée à Cotonou, fondée et dirigée par Ashley ATIGLI. Elle regroupe trois services, Christea Invitations, Christea Visuels et Christea Décorations, et proposera d'autres services au fil de son développement.</p>
     <p class="lede">Notre manière de travailler : des créations sur mesure, des échanges simples sur WhatsApp, et des solutions pensées pour nos réalités, des langues locales aux paiements par Mobile Money.</p>
   </div>
 </section>
@@ -644,15 +674,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="wrap partner">
     <div class="seal">
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#E6C48E" stroke-opacity=".6"/><circle cx="100" cy="100" r="86" fill="none" stroke="#E6C48E" stroke-opacity=".35" stroke-dasharray="2 6"/><g fill="#E6C48E"><circle cx="100" cy="4" r="3"/><circle cx="196" cy="100" r="3"/><circle cx="100" cy="196" r="3"/><circle cx="4" cy="100" r="3"/></g></svg>
-      <p>En partenariat avec<b>Mawulolo</b>Services Pro</p>
+      <p>Nos partenaires<b>Mawulolo</b>&amp; Adora Décor</p>
     </div>
     <div>
-      <p class="eyebrow">Notre partenaire</p>
+      <p class="eyebrow">Nos partenaires</p>
       <h2 class="h2">De l'invitation <em>jusqu'au jour J.</em></h2>
-      <p class="lede">Avec Mawulolo Services Pro, nous vous proposons une offre complète : vos invités sont informés par Christea, et votre événement est pris en charge.</p>
-      <div class="duo">
-        <div><b>Christea Invitations</b><span>Invitations animées, assistant WhatsApp, confirmations et souvenirs.</span></div>
-        <div><b>Mawulolo Services Pro</b><span>Organisation d'événements, décoration, traiteur et services numériques.</span></div>
+      <p class="lede">Avec nos partenaires, nous vous proposons une offre complète : vos invités sont informés par Christea, votre salle est décorée et votre événement est organisé.</p>
+      <div class="duo trio">
+        <div><b>Christea Services</b><span>Invitations, visuels et coordination de la décoration.</span></div>
+        <div><b>Mawulolo Services Pro</b><span>Organisation d'événements.</span></div>
+        <div><b>Adora Décor</b><span>Décoration de cérémonies.</span></div>
       </div>
       <div class="cta"><a class="btn btn-gold" href="#commander" id="combo">Demander une offre complète</a></div>
     </div>
@@ -683,6 +714,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <details><summary>Puis-je demander des modifications ?</summary><p>Oui. Vous validez chaque création avant l'envoi, avec des retouches incluses.</p></details>
       <details><summary>Que deviennent les numéros de mes invités ?</summary><p>Ils servent uniquement à votre événement. Ils ne sont jamais revendus ni utilisés à d'autres fins.</p></details>
       <details><summary>Combien coûte une affiche ou une carte de visite ?</summary><p>Le prix dépend du support et du nombre de déclinaisons. Décrivez votre besoin dans le formulaire : nous vous répondons avec un devis sur WhatsApp.</p></details>
+      <details><summary>Qui réalise la décoration ?</summary><p>La décoration est réalisée avec notre partenaire Adora Décor. Christea reste votre interlocuteur unique : nous coordonnons le thème avec votre invitation.</p></details>
       <details><summary>Comment payer ?</summary><p>Par MTN MoMo, Moov Money ou en espèces : un acompte à la commande, le solde à la livraison.</p></details>
     </div>
   </div>
@@ -703,7 +735,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <form id="f" novalidate>
       <div class="row">
         <label class="field" for="oName">Votre nom<input id="oName" name="nom" required placeholder="Ex. : Aïcha"></label>
-        <label class="field" for="oType">Votre demande<select id="oType" name="type"><option>Mariage</option><option>Dot</option><option>Anniversaire</option><option>Baptême</option><option>Soutenance</option><option>Événement d'entreprise</option><option>Communication visuelle (affiche, flyer, statut, carte)</option><option>Autre</option></select></label>
+        <label class="field" for="oType">Votre demande<select id="oType" name="type"><option>Mariage</option><option>Dot</option><option>Anniversaire</option><option>Baptême</option><option>Soutenance</option><option>Événement d'entreprise</option><option>Christea Visuels (affiche, flyer, statut, carte)</option><option>Christea Décorations (décoration d'événement)</option><option>Autre</option></select></label>
       </div>
       <div class="row">
         <label class="field" for="oNames">Noms sur l'invitation (si besoin)<input id="oNames" name="noms"></label>
@@ -730,7 +762,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <footer>
   <div class="wrap">
     <span><b style="font-family:var(--script);font-size:26px;color:var(--champagne);font-weight:400">Christea</b> Services · Cotonou, Bénin</span>
-    <span>Ashley ATIGLI, CEO · Christea Invitations et la communication visuelle sont des services de Christea Services · Partenaire : Mawulolo Services Pro</span>
+    <span>Ashley ATIGLI, CEO · Christea Invitations, Christea Visuels et Christea Décorations sont des services de Christea Services · Partenaires : Mawulolo Services Pro, Adora Décor</span>
   </div>
 </footer>
 
@@ -835,10 +867,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     quote();
   }
   ['#toOrder','#toPrice'].forEach(s=>$(s).addEventListener('click',fill));
-  $('#combo').addEventListener('click',()=>{ fill(); const m=$('#oMsg'); if(!m.value.includes('Mawulolo')) m.value=(m.value?m.value+'\n':'')+'Je souhaite une offre complète avec Mawulolo Services Pro (organisation, décoration, traiteur).'; });
+  $('#combo').addEventListener('click',()=>{ fill(); const m=$('#oMsg'); if(!m.value.includes('Mawulolo')) m.value=(m.value?m.value+'\n':'')+'Je souhaite une offre complète : invitation, décoration avec Adora Décor et organisation avec Mawulolo Services Pro.'; });
   fill();
 
-  {const v=document.getElementById('toVisuel');if(v)v.addEventListener('click',()=>{const o=$('#oType');o.value='Communication visuelle (affiche, flyer, statut, carte)';$('#oOffer').value='Sur devis';});}
+  {const dc=document.getElementById('toDeco');if(dc)dc.addEventListener('click',()=>{$('#oType').value='Christea Décorations (décoration d\'événement)';$('#oOffer').value='Sur devis';});}
+  {const v=document.getElementById('toVisuel');if(v)v.addEventListener('click',()=>{const o=$('#oType');o.value='Christea Visuels (affiche, flyer, statut, carte)';$('#oOffer').value='Sur devis';});}
   $('#f').addEventListener('submit',e=>{
     e.preventDefault();
     const name=$('#oName').value.trim();
