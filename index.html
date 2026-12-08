@@ -6,7 +6,7 @@
 <title>Christea Services · Invitations digitales et communication visuelle à Cotonou</title>
 <meta name="description" content="Christea Services, à Cotonou : invitations digitales animées reliées à WhatsApp, et communication visuelle (affiches, flyers, statuts, cartes de visite).">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Christea Services · L'invitation qui répond à vos invités">
+<meta property="og:title" content="Christea Services · Invitations digitales et communication visuelle">
 <meta property="og:description" content="Invitations digitales animées avec confirmations sur WhatsApp, et communication visuelle. Cotonou, Bénin.">
 <meta property="og:url" content="https://ashley2628.github.io/christea-services/">
 <meta property="og:locale" content="fr_FR">
@@ -115,6 +115,41 @@ input[type=date]{color-scheme:dark}
 .chip i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .chip[aria-pressed=true]{border-color:var(--champagne);background:rgba(230,196,142,.12);color:var(--champagne)}
 .studio .btn{width:100%;margin-top:14px}
+
+/* Accueil entreprise */
+.hero-co{position:relative;max-width:900px}
+.hero-co h1{font-size:clamp(44px,7vw,86px)}
+.h2 .s{font-family:var(--script);font-size:1.15em;color:var(--champagne);font-weight:400;display:inline-block;transform:translateY(.08em)}
+.inv{padding:96px 0;background:radial-gradient(900px 520px at 78% 30%,rgba(140,28,58,.45),transparent 70%),var(--night)}
+
+/* Pôles de services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px}
+@media(max-width:900px){.svc{grid-template-columns:1fr}}
+.svc-card{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:linear-gradient(160deg,rgba(58,20,36,.85),rgba(36,16,26,.85));display:flex;flex-direction:column;gap:12px}
+.svc-card.main{background:linear-gradient(140deg,#8C1C3A,#3A1424 70%)}
+.svc-card .tag{font:700 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--champagne)}
+.svc-card .ic{color:var(--champagne);width:32px;height:32px}
+.svc-card h3{font-size:30px}
+.svc-card p{color:var(--mist)}
+.svc-card.main p{color:#F2DDD6}
+.svc-card ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:8px;font-size:15px}
+.svc-card li{display:flex;gap:8px}
+.svc-card li::before{content:"✦";color:var(--champagne);font-size:11px;margin-top:4px}
+.svc-card .btn{margin-top:auto;align-self:flex-start}
+.svc-card.soon{border-style:dashed;background:transparent}
+
+/* Communication visuelle */
+.vis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:54px}
+@media(max-width:980px){.vis{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.vis{grid-template-columns:1fr}}
+.vis div{border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;background:rgba(36,16,26,.7)}
+.vis .ic{color:var(--champagne)}
+.vis h3{font-size:23px;margin:14px 0 8px}
+.vis p{color:var(--mist);font-size:15px}
+.vis b{display:block;margin-top:14px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--champagne)}
+
+/* À propos */
+.about .lede{max-width:70ch}
 
 /* Bandeau défilant */
 .marquee{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--velvet)}
@@ -316,18 +351,68 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="wrap nav">
     <a class="logo" href="#accueil"><span class="mono">C</span><span><b>Christea</b><small>Services</small></span></a>
     <nav class="links" aria-label="Navigation principale">
-      <a href="#pole">Nos services</a><a href="#concept">Invitations</a><a href="#services">Le jour J</a><a href="#creations">Créations</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a>
+      <a href="#pole">Nos services</a><a href="#invitations">Invitations</a><a href="#tarifs">Tarifs</a><a href="#visuel">Visuels</a><a href="#apropos">À propos</a><a href="#faq">Questions</a>
     </nav>
-    <a class="btn btn-gold" href="#commander">Commander</a>
+    <a class="btn btn-gold" href="#commander">Nous écrire</a>
   </div>
 </header>
 
 <section class="hero" id="accueil">
   <canvas id="sparkles" aria-hidden="true"></canvas>
+  <div class="wrap hero-co">
+    <p class="eyebrow">Christea Services · Cotonou, Bénin</p>
+    <h1>Vos événements et votre image, <span class="s">sublimés</span>.</h1>
+    <p class="lede">Christea Services accompagne les particuliers, les familles, les associations, les églises et les petits commerces dans leur communication : invitations digitales animées, visuels et supports pour vos événements et votre activité.</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="#pole">Découvrir nos services</a>
+      <a class="btn btn-ghost" href="#commander">Demander un devis</a>
+    </div>
+    <div class="proof">
+      <div><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Commande et suivi sur WhatsApp</div>
+      <div><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>MTN MoMo, Moov Money, espèces</div>
+      <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Cotonou, Abomey-Calavi et en ligne</div>
+    </div>
+  </div>
+</section>
+
+<section id="pole" style="background:var(--velvet)">
+  <div class="wrap">
+    <p class="eyebrow">Nos services</p>
+    <h2 class="h2">Une entreprise, <em>plusieurs savoir-faire.</em></h2>
+    <p class="lede">Chaque service de Christea Services répond à un besoin précis. Choisissez celui qui vous correspond, ou combinez-les.</p>
+    <div class="svc">
+      <div class="svc-card main">
+        <span class="tag">Service phare</span>
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <h3>Christea Invitations</h3>
+        <p>Des invitations digitales animées, reliées à WhatsApp pour informer vos invités et suivre leurs confirmations.</p>
+        <ul><li>Mariage, dot, anniversaire, baptême, soutenance</li><li>Confirmations de présence et rappels</li><li>Formules de 7 500 à 35 000 FCFA</li></ul>
+        <a class="btn btn-gold" href="#invitations">Découvrir</a>
+      </div>
+      <div class="svc-card">
+        <span class="tag">Sur devis</span>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+        <h3>Communication visuelle</h3>
+        <p>Des supports soignés pour vos événements, votre activité ou votre église, prêts à imprimer ou à partager.</p>
+        <ul><li>Affiches et flyers</li><li>Visuels de statut WhatsApp</li><li>Cartes de visite digitales</li></ul>
+        <a class="btn btn-ghost" href="#visuel">Découvrir</a>
+      </div>
+      <div class="svc-card soon">
+        <span class="tag">Bientôt</span>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        <h3>D'autres services arrivent</h3>
+        <p>Christea Services s'agrandit. Vous avez un besoin en communication qui ne figure pas ici ? Écrivez-nous, nous étudierons votre demande.</p>
+        <a class="btn btn-ghost" href="#commander">Nous écrire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="inv" id="invitations">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Christea Invitation · un service de Christea Services</p>
-      <h1>L'invitation qui <span class="s">répond</span> à vos invités.</h1>
+      <p class="eyebrow">Christea Invitations · un service de Christea Services</p>
+      <h2 class="h2">L'invitation qui <span class="s">répond</span> à vos invités.</h2>
       <p class="lede">Une invitation animée créée sur mesure, reliée à un assistant WhatsApp qui informe vos invités, enregistre leurs confirmations et leur rappelle le jour J.</p>
       <div class="cta">
         <a class="btn btn-gold" href="#studio">Essayer maintenant</a>
@@ -380,17 +465,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </div>
 
 
-<section id="pole" style="background:var(--velvet)">
-  <div class="wrap">
-    <p class="eyebrow">Christea Services</p>
-    <h2 class="h2">Vos événements et votre image, <em>au même endroit.</em></h2>
-    <p class="lede">Christea Services accompagne les particuliers, les associations, les églises et les petits commerces dans leur communication, à Cotonou et en ligne.</p>
-    <div class="duo">
-      <div><b>Christea Invitation</b><span>Invitations digitales animées, reliées à un assistant WhatsApp : informations, confirmations de présence et rappels.</span><p style="margin:14px 0 0"><a class="btn btn-ghost" href="#concept">Découvrir</a></p></div>
-      <div><b>Communication visuelle</b><span>Affiches et flyers, visuels de statut WhatsApp, cartes de visite digitales. Tarifs sur devis.</span><p style="margin:14px 0 0"><a class="btn btn-ghost" href="#commander" id="toVisuel">Demander un devis</a></p></div>
-    </div>
-  </div>
-</section>
+
 
 <section id="constat">
   <div class="wrap">
@@ -541,6 +616,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </section>
 
+<section id="visuel">
+  <div class="wrap">
+    <p class="eyebrow">Communication visuelle · un service de Christea Services</p>
+    <h2 class="h2">Des visuels qui <em>donnent envie.</em></h2>
+    <p class="lede">Pour annoncer un événement, présenter votre activité ou animer votre statut : des supports soignés, adaptés à WhatsApp, aux réseaux sociaux et à l'impression.</p>
+    <div class="vis">
+      <div><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><h3>Affiches</h3><p>Pour vos événements, cultes, concerts, soirées et promotions.</p><b>Sur devis</b></div>
+      <div><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15l4-4 4 4 3-3 5 5"/></svg><h3>Flyers</h3><p>À distribuer ou à partager, pour faire connaître votre offre.</p><b>Sur devis</b></div>
+      <div><svg class="ic" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>Statuts WhatsApp</h3><p>Des visuels au format vertical, pensés pour être vus et retenus.</p><b>Sur devis</b></div>
+      <div><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h6M13 14h4"/></svg><h3>Cartes de visite digitales</h3><p>Vos coordonnées et vos liens, faciles à envoyer en un message.</p><b>Sur devis</b></div>
+    </div>
+    <div class="cta"><a class="btn btn-gold" href="#commander" id="toVisuel">Demander un devis</a></div>
+  </div>
+</section>
+
+<section id="apropos" style="background:var(--velvet)">
+  <div class="wrap about">
+    <p class="eyebrow">À propos</p>
+    <h2 class="h2">Christea Services, <em>à Cotonou.</em></h2>
+    <p class="lede">Christea Services est une entreprise de services de communication basée à Cotonou, fondée et dirigée par Ashley ATIGLI. Elle regroupe Christea Invitations et un service de communication visuelle, et proposera d'autres services au fil de son développement.</p>
+    <p class="lede">Notre manière de travailler : des créations sur mesure, des échanges simples sur WhatsApp, et des solutions pensées pour nos réalités, des langues locales aux paiements par Mobile Money.</p>
+  </div>
+</section>
+
 <section id="partenaire">
   <div class="wrap partner">
     <div class="seal">
@@ -552,7 +651,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <h2 class="h2">De l'invitation <em>jusqu'au jour J.</em></h2>
       <p class="lede">Avec Mawulolo Services Pro, nous vous proposons une offre complète : vos invités sont informés par Christea, et votre événement est pris en charge.</p>
       <div class="duo">
-        <div><b>Christea Invitation</b><span>Invitations animées, assistant WhatsApp, confirmations et souvenirs.</span></div>
+        <div><b>Christea Invitations</b><span>Invitations animées, assistant WhatsApp, confirmations et souvenirs.</span></div>
         <div><b>Mawulolo Services Pro</b><span>Organisation d'événements, décoration, traiteur et services numériques.</span></div>
       </div>
       <div class="cta"><a class="btn btn-gold" href="#commander" id="combo">Demander une offre complète</a></div>
@@ -583,6 +682,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <details><summary>Et les personnes âgées qui n'ont pas de smartphone ?</summary><p>Nous proposons un message vocal en langue locale et des petites cartes papier avec QR code, à remettre en main propre.</p></details>
       <details><summary>Puis-je demander des modifications ?</summary><p>Oui. Vous validez chaque création avant l'envoi, avec des retouches incluses.</p></details>
       <details><summary>Que deviennent les numéros de mes invités ?</summary><p>Ils servent uniquement à votre événement. Ils ne sont jamais revendus ni utilisés à d'autres fins.</p></details>
+      <details><summary>Combien coûte une affiche ou une carte de visite ?</summary><p>Le prix dépend du support et du nombre de déclinaisons. Décrivez votre besoin dans le formulaire : nous vous répondons avec un devis sur WhatsApp.</p></details>
       <details><summary>Comment payer ?</summary><p>Par MTN MoMo, Moov Money ou en espèces : un acompte à la commande, le solde à la livraison.</p></details>
     </div>
   </div>
@@ -592,8 +692,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="wrap order">
     <div>
       <p class="eyebrow">Commander</p>
-      <h2 class="h2">Parlons de <em>votre</em> événement.</h2>
-      <p class="lede">Le formulaire reprend votre aperçu et votre devis, puis prépare votre message. Il ne vous reste qu'à l'envoyer sur WhatsApp.</p>
+      <h2 class="h2">Parlons de <em>votre</em> projet.</h2>
+      <p class="lede">Invitation, affiche, carte de visite ou autre demande : le formulaire prépare votre message, il ne vous reste qu'à l'envoyer sur WhatsApp.</p>
       <div class="contact">
         <div><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><p><span>WhatsApp</span>+229 01 55 73 62 62</p></div>
         <div><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><p><span>E-mail</span>esperatigli@gmail.com</p></div>
@@ -606,14 +706,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <label class="field" for="oType">Votre demande<select id="oType" name="type"><option>Mariage</option><option>Dot</option><option>Anniversaire</option><option>Baptême</option><option>Soutenance</option><option>Événement d'entreprise</option><option>Communication visuelle (affiche, flyer, statut, carte)</option><option>Autre</option></select></label>
       </div>
       <div class="row">
-        <label class="field" for="oNames">Noms sur l'invitation<input id="oNames" name="noms"></label>
+        <label class="field" for="oNames">Noms sur l'invitation (si besoin)<input id="oNames" name="noms"></label>
         <label class="field" for="oDate">Date<input id="oDate" name="date" type="date"></label>
       </div>
       <div class="row">
         <label class="field" for="oPlace">Lieu<input id="oPlace" name="lieu"></label>
         <label class="field" for="oGuests">Nombre d'invités<input id="oGuests" name="invites" type="number" min="1" placeholder="Ex. : 150"></label>
       </div>
-      <label class="field" for="oOffer">Offre choisie<input id="oOffer" name="offre" readonly></label>
+      <label class="field" for="oOffer">Offre choisie (invitations)<input id="oOffer" name="offre" readonly></label>
       <label class="field" for="oMsg">Thème, couleurs ou précisions<textarea id="oMsg" name="msg" rows="3" placeholder="Ex. : bordeaux et doré, élégant, message vocal en mina"></textarea></label>
       <p class="small" id="err" role="alert"></p>
       <button class="btn btn-gold" type="submit">Préparer mon message WhatsApp</button>
@@ -630,7 +730,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <footer>
   <div class="wrap">
     <span><b style="font-family:var(--script);font-size:26px;color:var(--champagne);font-weight:400">Christea</b> Services · Cotonou, Bénin</span>
-    <span>Ashley ATIGLI, CEO · Christea Invitation est un service de Christea Services · En partenariat avec Mawulolo Services Pro</span>
+    <span>Ashley ATIGLI, CEO · Christea Invitations et la communication visuelle sont des services de Christea Services · Partenaire : Mawulolo Services Pro</span>
   </div>
 </footer>
 
@@ -738,7 +838,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   $('#combo').addEventListener('click',()=>{ fill(); const m=$('#oMsg'); if(!m.value.includes('Mawulolo')) m.value=(m.value?m.value+'\n':'')+'Je souhaite une offre complète avec Mawulolo Services Pro (organisation, décoration, traiteur).'; });
   fill();
 
-  {const v=document.getElementById('toVisuel');if(v)v.addEventListener('click',()=>{const o=$('#oType');o.value='Communication visuelle (affiche, flyer, statut, carte)';});}
+  {const v=document.getElementById('toVisuel');if(v)v.addEventListener('click',()=>{const o=$('#oType');o.value='Communication visuelle (affiche, flyer, statut, carte)';$('#oOffer').value='Sur devis';});}
   $('#f').addEventListener('submit',e=>{
     e.preventDefault();
     const name=$('#oName').value.trim();
