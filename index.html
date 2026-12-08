@@ -10,7 +10,12 @@
 <meta property="og:description" content="Invitations digitales animées avec confirmations sur WhatsApp, et visuels avec Christea Visuels. Cotonou, Bénin.">
 <meta property="og:url" content="https://ashley2628.github.io/christea-services/">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://ashley2628.github.io/christea-services/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14070C">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Christea Services","description":"Invitations digitales animées, communication visuelle et décoration d'événements à Cotonou.","url":"https://ashley2628.github.io/christea-services/","telephone":"+2290155736262","email":"esperatigli@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Cotonou","addressCountry":"BJ"},"areaServed":["Cotonou","Abomey-Calavi"],"founder":{"@type":"Person","name":"Ashley ATIGLI"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2314070C' stroke='%23E6C48E' stroke-width='2'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23E6C48E' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,17 +36,21 @@
   --body:"Manrope","Segoe UI",system-ui,sans-serif;
   --script:"Pinyon Script","Snell Roundhand",cursive;
   --r:22px;
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='64' viewBox='0 0 56 64'%3E%3Cg fill='none' stroke='%23E6C48E' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M8 60V30a20 20 0 0 1 40 0v30'/%3E%3Cpath d='M16 60V32a12 12 0 0 1 24 0v28'/%3E%3C/g%3E%3Cpath d='M28 4l3 3-3 3-3-3z' fill='%23E6C48E' fill-opacity='.16'/%3E%3C/svg%3E");
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--night)}
+::selection{background:#8C1C3A;color:#F8EFE6}
+html{scrollbar-color:#5A2236 #14070C}
+html{scroll-behavior:smooth;background:var(--night);overflow-x:clip}
+body{overflow-x:clip}
 body{margin:0;background:var(--night);color:var(--ivory);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img,svg,canvas{max-width:100%}
 h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--champagne);margin-bottom:18px}
+.eyebrow{display:flex;align-items:center;gap:12px;font:italic 500 18px/1.3 var(--display);letter-spacing:.01em;color:var(--champagne);margin-bottom:16px}
 .eyebrow::before{content:"";width:34px;height:1px;background:var(--champagne)}
 section{padding:104px 0;position:relative}
 .h2{font-size:clamp(34px,5.4vw,58px)}
@@ -65,7 +74,8 @@ header{position:sticky;top:0;z-index:30;background:rgba(20,7,12,.78);backdrop-fi
 .logo small{display:block;font:600 10px/1 var(--body);letter-spacing:.28em;color:var(--mist);text-transform:uppercase;margin-top:4px}
 .links{display:flex;gap:28px;font-size:14px;font-weight:600}
 .links a{text-decoration:none;color:var(--mist)}
-.links a:hover{color:var(--champagne)}
+.links a:hover,.links a.on{color:var(--champagne)}
+.links a.on{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
 .nav .btn{padding:11px 20px;font-size:14px}
 @media(max-width:900px){.links{display:none}}
 
@@ -118,14 +128,122 @@ input[type=date]{color-scheme:dark}
 
 /* Accueil entreprise */
 .hero-co{position:relative;max-width:900px}
-.hero-co h1{font-size:clamp(44px,7vw,86px)}
+.hero-co h1{font-size:clamp(42px,5.4vw,72px)}
 .h2 .s{font-family:var(--script);font-size:1.15em;color:var(--champagne);font-weight:400;display:inline-block;transform:translateY(.08em)}
 .inv{padding:96px 0;background:radial-gradient(900px 520px at 78% 30%,rgba(140,28,58,.45),transparent 70%),var(--night)}
+
+/* Motif signature : arches et losanges */
+.patterned{isolation:isolate}
+.patterned::before{content:"";position:absolute;inset:0;background-image:var(--pattern);background-size:56px 64px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 85%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 85%);pointer-events:none;z-index:-1}
+
+/* Ouverture de chapitre : chaque service de Christea Services */
+.chapter{position:relative;padding:46px 0;background:var(--night);border-block:1px solid var(--line);overflow:hidden}
+.chapter .wrap{display:flex;align-items:center;gap:22px}
+.chapter .ln{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--champagne))}
+.chapter .ln:last-child{background:linear-gradient(90deg,var(--champagne),transparent)}
+.chapter .medal{width:62px;height:62px;border-radius:50%;border:1px solid var(--champagne);display:grid;place-items:center;font:44px/1 var(--script);color:var(--champagne);padding-top:8px;position:relative;flex:none;background:var(--night)}
+.chapter .medal::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(230,196,142,.35)}
+.chapter .name{font:400 clamp(30px,4.6vw,46px)/1 var(--script);color:var(--ivory);white-space:nowrap}
+.chapter .role{font:italic 500 16px/1.3 var(--display);color:var(--mist);white-space:nowrap}
+.chapter .txt{display:grid;gap:6px;text-align:center}
+@media(max-width:620px){.chapter .wrap{gap:12px}.chapter .medal{width:48px;height:48px;font-size:34px}.chapter .role{white-space:normal}}
+
+/* Coins ornementaux */
+.orn{position:relative}
+.orn::before,.orn::after{content:"";position:absolute;width:16px;height:16px;border-color:var(--champagne);border-style:solid;opacity:.7;pointer-events:none}
+.orn::before{top:10px;left:10px;border-width:1px 0 0 1px;border-top-left-radius:6px}
+.orn::after{bottom:10px;right:10px;border-width:0 1px 1px 0;border-bottom-right-radius:6px}
+
+/* Arche discrète derrière l'éventail */
+.fan::before{content:"";position:absolute;left:50%;top:-10px;width:330px;height:560px;margin-left:-165px;border:1px solid rgba(230,196,142,.25);border-radius:999px 999px 0 0;border-bottom:0;pointer-events:none}
+.fan::after{content:"";position:absolute;left:50%;top:-16px;width:12px;height:12px;margin-left:-6px;background:var(--champagne);transform:rotate(45deg);opacity:.8}
+@media(max-width:960px){.fan::before{width:250px;margin-left:-125px;height:440px}}
+
+/* Éventail des trois services */
+.hero-co{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;max-width:1180px}
+@media(max-width:960px){.hero-co{grid-template-columns:1fr}}
+.fan{position:relative;height:540px}
+.fc{position:absolute;width:250px;aspect-ratio:3/4;border-radius:16px;box-shadow:0 34px 70px rgba(0,0,0,.55);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 20px;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.fc .lab{position:absolute;left:12px;right:12px;bottom:12px;padding:8px 10px;border-radius:10px;background:rgba(20,7,12,.82);color:var(--champagne);font:600 13px/1.2 var(--body);backdrop-filter:blur(6px)}
+.fc-vis{left:0;top:84px;background:#F2C6C2;color:#5A0F27;--r0:-11deg;--x0:0px;transform:rotate(var(--r0));animation:fanL 1s .2s cubic-bezier(.2,.7,.2,1) both}
+.fc-deco{right:0;top:96px;background:#F8EFE6;color:#3A1424;--r0:9deg;transform:rotate(var(--r0));animation:fanR 1s .2s cubic-bezier(.2,.7,.2,1) both}
+.fc-inv{left:50%;top:18px;margin-left:-125px;z-index:2;background:radial-gradient(circle at 50% 0%,#7A1A33,#3A0A18 62%,#22060E);color:var(--ivory);border:1px solid rgba(230,196,142,.4)}
+.fc:hover,.fc:focus-visible{z-index:3}
+.fc-vis:hover,.fc-vis:focus-visible{transform:rotate(-6deg) translateY(-14px)}
+.fc-deco:hover,.fc-deco:focus-visible{transform:rotate(5deg) translateY(-14px)}
+.fc-inv:hover,.fc-inv:focus-visible{transform:translateY(-14px)}
+@keyframes fanL{from{transform:translateX(120px) rotate(0)}}
+@keyframes fanR{from{transform:translateX(-120px) rotate(0)}}
+.fc-inv .motif{width:96px;height:66px;color:var(--champagne)}
+.fc-inv .k{font:700 10px/1 var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--champagne);margin-top:8px}
+.fc-inv .nm{font:44px/1.05 var(--script);color:var(--champagne);margin:8px 0 4px}
+.fc-inv .dt{font:italic 500 15px/1.3 var(--display);opacity:.9;margin-bottom:34px}
+.fc-vis .big{font:800 46px/.92 var(--display);letter-spacing:-.02em;text-transform:uppercase}
+.fc-vis .big i{display:block;font:400 40px/1 var(--script);text-transform:none;letter-spacing:0;color:#8C1C3A;margin:6px 0}
+.fc-vis .sub{font:700 12px/1.4 var(--body);letter-spacing:.12em;margin:12px 0 40px}
+.fc-vis .sun{position:absolute;width:190px;height:190px;border-radius:50%;background:#E89AA5;top:-60px;right:-60px;opacity:.6}
+.fc-deco .arch{width:150px;height:170px;border-radius:999px 999px 6px 6px;background:linear-gradient(180deg,#8C1C3A,#4A1020);position:relative;margin-top:-30px;box-shadow:inset 0 0 0 6px #F8EFE6,inset 0 0 0 7px #E6C48E}
+.fc-deco .arch::before{content:"";position:absolute;left:14px;right:14px;top:30px;height:40px;border-bottom:2px dotted #E6C48E;border-radius:0 0 50% 50%}
+.fc-deco .arch::after{content:"";position:absolute;left:50%;bottom:18px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:radial-gradient(circle,#F2C6C2 30%,#E6C48E 32%,#E6C48E 40%,transparent 42%)}
+.fc-deco .sw{display:flex;gap:6px;margin:14px 0 40px}
+.fc-deco .sw i{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1px rgba(58,20,36,.2)}
+@media(max-width:960px){.fan{height:420px;max-width:440px;margin:0 auto;width:100%}.fc{width:190px}.fc-inv{margin-left:-95px}.fc-vis .big{font-size:34px}.fc-inv .nm{font-size:34px}.fc-inv .motif{width:64px;height:44px}.fc-inv .dt{font-size:13px;margin-bottom:30px}}
+@media(max-width:420px){.fan{height:360px}.fc{width:160px;padding:18px 12px}.fc-inv{margin-left:-80px}.fc-vis .big{font-size:28px}.fc-vis .big i{font-size:30px}.fc-deco .arch{width:110px;height:130px}.fc .lab{font-size:11px}.fc-inv .motif{display:none}.fc-inv .nm{font-size:30px}}
+
+/* Maquettes Christea Visuels */
+.vis .mock{height:180px;border-radius:12px;margin-bottom:18px;display:grid;place-items:center;background:rgba(20,7,12,.5);overflow:hidden}
+.mk-poster{width:110px;height:150px;background:#F2C6C2;color:#5A0F27;border-radius:4px;padding:12px 10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 26px rgba(0,0,0,.4);font:800 19px/.95 var(--display);text-transform:uppercase}
+.mk-poster small{font:700 8px/1.3 var(--body);letter-spacing:.1em}
+.mk-flyer{width:150px;height:106px;background:#8C1C3A;color:var(--ivory);border-radius:4px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 26px rgba(0,0,0,.4);transform:rotate(-4deg)}
+.mk-flyer b{font:500 20px/1 var(--display)}
+.mk-flyer span{font:600 9px/1.3 var(--body);color:var(--champagne)}
+.mk-flyer em{align-self:flex-end;font:30px/1 var(--script);color:var(--champagne)}
+.mk-phone{width:86px;height:160px;border-radius:16px;background:#0C0407;padding:5px;box-shadow:0 14px 26px rgba(0,0,0,.4)}
+.mk-phone div{height:100%;border-radius:12px;background:radial-gradient(circle at 50% 30%,#8C1C3A,#2A0810);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--champagne);position:relative}
+.mk-phone div::before{content:"";position:absolute;top:7px;left:7px;right:7px;height:2px;background:linear-gradient(90deg,#F8EFE6 60%,rgba(248,239,230,.3) 60%);border-radius:2px}
+.mk-phone b{font:500 34px/1 var(--display)}
+.mk-phone span{font:600 8px/1.3 var(--body);color:var(--ivory);letter-spacing:.1em;text-transform:uppercase}
+.mk-card{width:160px;height:96px;border-radius:8px;background:var(--ivory);color:#2A1418;padding:12px;display:flex;gap:10px;align-items:center;box-shadow:0 14px 26px rgba(0,0,0,.4)}
+.mk-card i{width:34px;height:34px;border-radius:50%;border:1px solid #B8894A;display:grid;place-items:center;font:26px/1 var(--script);color:#8C1C3A;font-style:normal;padding-top:4px;flex:none}
+.mk-card b{display:block;font:600 12px/1.2 var(--display)}
+.mk-card span{font:500 8px/1.4 var(--body);color:#6A5458;display:block}
+
+/* Planche décoration */
+.board{position:relative;max-width:440px;margin:0 auto;width:100%;border-radius:24px;background:linear-gradient(170deg,#F8EFE6,#EADBC4);padding:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px;box-shadow:0 40px 80px rgba(0,0,0,.45);color:#3A1424}
+.board .arch2{box-shadow:inset 0 0 0 8px #F8EFE6,inset 0 0 0 9px var(--g,#E6C48E);min-height:300px;border-radius:999px 999px 8px 8px;background:linear-gradient(180deg,var(--a1,#8C1C3A),var(--a2,#4A1020));transition:background .6s;position:relative;box-shadow:inset 0 0 0 8px #F8EFE6,inset 0 0 0 9px #E6C48E}
+.board .arch2::before{content:"";position:absolute;left:18px;right:18px;top:46px;height:54px;border-bottom:3px dotted var(--g,#E6C48E);border-radius:0 0 50% 50%}
+.board .arch2::after{content:"";position:absolute;left:50%;bottom:26px;width:70px;height:70px;margin-left:-35px;border-radius:50%;background:radial-gradient(circle,var(--f,#F2C6C2) 30%,var(--g,#E6C48E) 32%,var(--g,#E6C48E) 40%,transparent 42%)}
+.board ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-content:center}
+.board li{display:flex;gap:10px;align-items:center;font:600 14px/1.2 var(--body)}
+.board li i{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(58,20,36,.18);transition:background .6s}
+.deco-studio{display:grid;gap:18px;max-width:440px;margin:0 auto;width:100%}
+.deco-studio .board{max-width:none}
+.palettes{display:grid;gap:10px}
+.pal-t{font:italic 500 17px/1.3 var(--display);color:var(--champagne)}
+#pals{display:flex;flex-wrap:wrap;gap:8px}
+.pal{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ivory);font:600 14px/1 var(--body);cursor:pointer}
+.pal span{display:flex}
+.pal span i{width:14px;height:14px;border-radius:50%;margin-right:-4px;box-shadow:0 0 0 1.5px var(--night)}
+.pal[aria-pressed=true]{border-color:var(--champagne);background:rgba(230,196,142,.12);color:var(--champagne)}
+.board p{grid-column:1/-1;font:italic 500 16px/1.4 var(--display);border-top:1px solid rgba(58,20,36,.18);padding-top:14px}
+
+/* Menu mobile */
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ivory);cursor:pointer;place-items:center}
+.burger svg{width:20px;height:20px}
+@media(max-width:900px){
+  .burger{display:grid}
+  .nav .btn{display:none}
+  .links{position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:rgba(20,7,12,.97);border-bottom:1px solid var(--line);padding:8px 22px 18px}
+  .links.open{display:flex}
+  .links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ivory)}
+}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.wa-float svg{width:30px;height:30px}
 
 /* Pôles de services */
 .svc{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:54px}
 @media(max-width:900px){.svc{grid-template-columns:1fr}}
-.svc-card{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:linear-gradient(160deg,rgba(58,20,36,.85),rgba(36,16,26,.85));display:flex;flex-direction:column;gap:12px}
+.svc-card{position:relative;border:1px solid var(--line);border-radius:var(--r);padding:30px;background:linear-gradient(160deg,rgba(58,20,36,.85),rgba(36,16,26,.85));display:flex;flex-direction:column;gap:12px}
 .svc-card.main{background:linear-gradient(140deg,#8C1C3A,#3A1424 70%)}
 .svc-card .tag{font:700 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--champagne)}
 .svc-card .ic{color:var(--champagne);width:32px;height:32px}
@@ -142,14 +260,20 @@ input[type=date]{color-scheme:dark}
 .vis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:54px}
 @media(max-width:980px){.vis{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.vis{grid-template-columns:1fr}}
-.vis div{border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;background:rgba(36,16,26,.7)}
-.vis .ic{color:var(--champagne)}
-.vis h3{font-size:23px;margin:14px 0 8px}
+.vis>div{border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;background:rgba(36,16,26,.7)}
+.vis h3{font-size:23px;margin:0 0 8px}
 .vis p{color:var(--mist);font-size:15px}
-.vis b{display:block;margin-top:14px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--champagne)}
+.vis>div>b{display:block;margin-top:14px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--champagne)}
 
 /* À propos */
 .about .lede{max-width:70ch}
+.about-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:56px;align-items:center}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+.sign{margin:0;display:grid;justify-items:center;gap:18px;text-align:center}
+.sign-m{width:150px;height:150px;border-radius:50%;border:1px solid var(--champagne);display:grid;place-items:center;font:110px/1 var(--script);color:var(--champagne);padding-top:20px;position:relative;background:radial-gradient(circle,rgba(140,28,58,.45),transparent 70%)}
+.sign-m::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px dashed rgba(230,196,142,.35)}
+.sign figcaption b{display:block;font:500 26px/1.2 var(--display);color:var(--ivory);margin-bottom:6px}
+.sign figcaption span{font:italic 500 16px/1.4 var(--display);color:var(--mist)}
 
 /* Bandeau défilant */
 .marquee{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--velvet)}
@@ -163,7 +287,8 @@ input[type=date]{color-scheme:dark}
 .pain{padding:34px 30px 10px 0;border-right:1px solid var(--line)}
 .pain:last-child{border-right:0}
 .pain+.pain{padding-left:30px}
-.pain .n{font:500 56px/1 var(--display);color:var(--wine);-webkit-text-stroke:1px var(--champagne);color:transparent}
+.pain .n{width:56px;height:56px;border-radius:50%;border:1px solid var(--champagne);display:grid;place-items:center;color:var(--champagne)}
+.pain .n .ic{width:24px;height:24px}
 .pain h3{font-size:26px;margin:16px 0 10px}
 .pain p{color:var(--mist)}
 @media(max-width:820px){.pains{grid-template-columns:1fr}.pain{border-right:0;border-bottom:1px solid var(--line);padding:28px 0!important}}
@@ -308,6 +433,7 @@ input[type=date]{color-scheme:dark}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 .step{padding:26px 22px;border-radius:var(--r);background:var(--velvet);border:1px solid var(--line);counter-increment:s}
 .step::before{content:"0" counter(s);font:500 44px/1 var(--display);color:transparent;-webkit-text-stroke:1px var(--champagne);display:block;margin-bottom:16px}
+.step{position:relative;border-top:2px solid var(--champagne)!important}
 .step h3{font-size:22px;margin-bottom:8px}
 .step p{color:var(--mist);font-size:15px}
 
@@ -338,8 +464,16 @@ form{border:1px solid var(--line);border-radius:28px;padding:30px;background:lin
 #out .btn-ghost{color:#2A1418;border-color:#D9C8BC}
 .small{font-size:13px;color:var(--mist)}
 
-footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mist);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer{border-top:1px solid var(--line);padding:64px 0 100px;color:var(--mist);font-size:14px;background:var(--night);position:relative}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1.2fr .9fr;gap:36px}
+@media(max-width:900px){.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot{grid-template-columns:1fr}}
+.foot b{display:block;font:italic 500 18px/1.3 var(--display);color:var(--champagne);margin-bottom:12px}
+.foot nav a,.foot>div:not(.f-brand)>a,.foot>div>span{display:block;color:var(--mist);text-decoration:none;margin-bottom:8px}
+.foot nav a:hover,.foot>div:not(.f-brand)>a:hover{color:var(--ivory)}
+.f-brand p{margin-top:16px;max-width:34ch}
+.foot .logo b{font:600 19px/1.1 var(--display);color:var(--ivory);margin:0}
+.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:40px;padding-top:22px;font-size:13px}
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -352,16 +486,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <header>
   <div class="wrap nav">
     <a class="logo" href="#accueil"><span class="mono">C</span><span><b>Christea</b><small>Services</small></span></a>
-    <nav class="links" aria-label="Navigation principale">
+    <nav class="links" id="menu" aria-label="Navigation principale">
       <a href="#pole">Nos services</a><a href="#invitations">Invitations</a><a href="#visuel">Visuels</a><a href="#deco">Décorations</a><a href="#apropos">À propos</a><a href="#faq">Questions</a>
     </nav>
     <a class="btn btn-gold" href="#commander">Nous écrire</a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
 
 <section class="hero" id="accueil">
   <canvas id="sparkles" aria-hidden="true"></canvas>
   <div class="wrap hero-co">
+    <div>
     <p class="eyebrow">Christea Services · Cotonou, Bénin</p>
     <h1>Vos événements et votre image, <span class="s">sublimés</span>.</h1>
     <p class="lede">Christea Services accompagne les particuliers, les familles, les associations, les églises et les petits commerces dans leur communication : invitations digitales animées, visuels, décoration d'événements, pour vos cérémonies comme pour votre activité.</p>
@@ -374,16 +510,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <div><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>MTN MoMo, Moov Money, espèces</div>
       <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Cotonou, Abomey-Calavi et en ligne</div>
     </div>
+    </div>
+    <div class="fan">
+      <a class="fc fc-vis" href="#visuel"><span class="sun" aria-hidden="true"></span><span class="big" aria-hidden="true">Nuit de<i>louange</i></span><span class="sub" aria-hidden="true">SAMEDI · 20 H<br>ENTRÉE LIBRE</span><span class="lab">Christea Visuels</span></a>
+      <a class="fc fc-deco" href="#deco"><span class="arch" aria-hidden="true"></span><span class="sw" aria-hidden="true"><i style="background:#8C1C3A"></i><i style="background:#E6C48E"></i><i style="background:#F2C6C2"></i><i style="background:#F8EFE6"></i></span><span class="lab">Christea Décorations</span></a>
+      <a class="fc fc-inv" href="#invitations"><svg class="motif" viewBox="0 0 120 84" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="48" cy="48" r="24"/><circle cx="72" cy="48" r="24"/></g><path d="M72 14l6 6-6 6-6-6z" fill="currentColor"/></svg><span class="k" aria-hidden="true">Save the date</span><span class="nm" aria-hidden="true">Aïcha &amp; Koffi</span><span class="dt" aria-hidden="true">Samedi 2 janvier 2027</span><span class="lab">Christea Invitations</span></a>
+    </div>
   </div>
 </section>
 
-<section id="pole" style="background:var(--velvet)">
+<section id="pole" class="patterned" style="background:var(--velvet)">
   <div class="wrap">
     <p class="eyebrow">Nos services</p>
     <h2 class="h2">Une entreprise, <em>plusieurs savoir-faire.</em></h2>
     <p class="lede">Chaque service de Christea Services répond à un besoin précis. Choisissez celui qui vous correspond, ou combinez-les.</p>
     <div class="svc">
-      <div class="svc-card main">
+      <div class="svc-card orn main">
         <span class="tag">Service phare</span>
         <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         <h3>Christea Invitations</h3>
@@ -391,7 +533,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <ul><li>Mariage, dot, anniversaire, baptême, soutenance</li><li>Confirmations de présence et rappels</li><li>Formules de 7 500 à 35 000 FCFA</li></ul>
         <a class="btn btn-gold" href="#invitations">Découvrir</a>
       </div>
-      <div class="svc-card">
+      <div class="svc-card orn">
         <span class="tag">Sur devis</span>
         <svg class="ic" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>
         <h3>Christea Visuels</h3>
@@ -399,7 +541,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <ul><li>Affiches et flyers</li><li>Visuels de statut WhatsApp</li><li>Cartes de visite digitales</li></ul>
         <a class="btn btn-ghost" href="#visuel">Découvrir</a>
       </div>
-      <div class="svc-card">
+      <div class="svc-card orn">
         <span class="tag">Sur devis · avec Adora Décor</span>
         <svg class="ic" viewBox="0 0 24 24"><path d="M12 3c2 3 5 4 5 8a5 5 0 0 1-10 0c0-4 3-5 5-8z"/><path d="M12 21v-5"/><path d="M8 21h8"/></svg>
         <h3>Christea Décorations</h3>
@@ -407,7 +549,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <ul><li>Mariage, dot, anniversaire, baptême</li><li>Thème et couleurs assortis à votre invitation</li><li>Un seul interlocuteur, de l'invitation à la salle</li></ul>
         <a class="btn btn-ghost" href="#deco">Découvrir</a>
       </div>
-      <div class="svc-card soon">
+      <div class="svc-card orn soon">
         <span class="tag">Bientôt</span>
         <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
         <h3>D'autres services arrivent</h3>
@@ -417,6 +559,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </div>
   </div>
 </section>
+
+<div class="chapter patterned" aria-hidden="true">
+  <div class="wrap"><span class="ln"></span><span class="medal">C</span><span class="txt"><span class="name">Christea Invitations</span><span class="role">Inviter, informer, accueillir</span></span><span class="medal">C</span><span class="ln"></span></div>
+</div>
 
 <section class="inv" id="invitations">
   <div class="wrap hero-grid">
@@ -477,14 +623,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 
 
-<section id="constat">
+<section id="constat" class="patterned">
   <div class="wrap">
     <p class="eyebrow">Le constat</p>
     <h2 class="h2">Organiser une cérémonie, c'est répondre <em>cent fois</em> aux mêmes questions.</h2>
     <div class="pains">
-      <div class="pain"><span class="n">01</span><h3>Les mêmes questions</h3><p>« C'est où ? », « À quelle heure ? », « Quelle tenue ? » : vous répondez à chaque invité, un par un, au lieu de préparer votre fête.</p></div>
-      <div class="pain"><span class="n">02</span><h3>Aucune visibilité</h3><p>Impossible de savoir qui vient vraiment. Résultat : trop de repas, ou pas assez de chaises.</p></div>
-      <div class="pain"><span class="n">03</span><h3>Des invitations oubliées</h3><p>Une carte papier se perd, une image transférée se noie parmi des dizaines de messages WhatsApp.</p></div>
+      <div class="pain"><span class="n" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.5 2c-.3.1-.5.4-.5.7V12M12 14.5v.01"/></svg></span><h3>Les mêmes questions</h3><p>« C'est où ? », « À quelle heure ? », « Quelle tenue ? » : vous répondez à chaque invité, un par un, au lieu de préparer votre fête.</p></div>
+      <div class="pain"><span class="n" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg></span><h3>Aucune visibilité</h3><p>Impossible de savoir qui vient vraiment. Résultat : trop de repas, ou pas assez de chaises.</p></div>
+      <div class="pain"><span class="n" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m4 7 8 6 8-6"/><path d="M15 17l4 4M19 17l-4 4"/></svg></span><h3>Des invitations oubliées</h3><p>Une carte papier se perd, une image transférée se noie parmi des dizaines de messages WhatsApp.</p></div>
     </div>
   </div>
 </section>
@@ -626,20 +772,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </section>
 
+<div class="chapter patterned" aria-hidden="true">
+  <div class="wrap"><span class="ln"></span><span class="medal">C</span><span class="txt"><span class="name">Christea Visuels</span><span class="role">Annoncer, présenter, se faire remarquer</span></span><span class="medal">C</span><span class="ln"></span></div>
+</div>
+
 <section id="visuel">
   <div class="wrap">
     <p class="eyebrow">Christea Visuels · un service de Christea Services</p>
     <h2 class="h2">Des visuels qui <em>donnent envie.</em></h2>
     <p class="lede">Pour annoncer un événement, présenter votre activité ou animer votre statut : des supports soignés, adaptés à WhatsApp, aux réseaux sociaux et à l'impression.</p>
     <div class="vis">
-      <div><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><h3>Affiches</h3><p>Pour vos événements, cultes, concerts, soirées et promotions.</p><b>Sur devis</b></div>
-      <div><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15l4-4 4 4 3-3 5 5"/></svg><h3>Flyers</h3><p>À distribuer ou à partager, pour faire connaître votre offre.</p><b>Sur devis</b></div>
-      <div><svg class="ic" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>Statuts WhatsApp</h3><p>Des visuels au format vertical, pensés pour être vus et retenus.</p><b>Sur devis</b></div>
-      <div><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h6M13 14h4"/></svg><h3>Cartes de visite digitales</h3><p>Vos coordonnées et vos liens, faciles à envoyer en un message.</p><b>Sur devis</b></div>
+      <div><div class="mock" aria-hidden="true"><div class="mk-poster">Nuit de louange<small>Samedi · 20 h<br>Entrée libre</small></div></div><h3>Affiches</h3><p>Pour vos événements, cultes, concerts, soirées et promotions.</p><b>Sur devis</b></div>
+      <div><div class="mock" aria-hidden="true"><div class="mk-flyer"><b>Grande ouverture</b><span>Votre boutique, votre adresse,<br>vos horaires</span><em>Bienvenue</em></div></div><h3>Flyers</h3><p>À distribuer ou à partager, pour faire connaître votre offre.</p><b>Sur devis</b></div>
+      <div><div class="mock" aria-hidden="true"><div class="mk-phone"><div><b>J‑7</b><span>Plus qu'une<br>semaine</span></div></div></div><h3>Statuts WhatsApp</h3><p>Des visuels au format vertical, pensés pour être vus et retenus.</p><b>Sur devis</b></div>
+      <div><div class="mock" aria-hidden="true"><div class="mk-card"><i>C</i><div><b>Ashley ATIGLI</b><span>CEO, Christea Services<br>+229 01 55 73 62 62</span></div></div></div><h3>Cartes de visite digitales</h3><p>Vos coordonnées et vos liens, faciles à envoyer en un message.</p><b>Sur devis</b></div>
     </div>
     <div class="cta"><a class="btn btn-gold" href="#commander" id="toVisuel">Demander un devis</a></div>
   </div>
 </section>
+
+<div class="chapter patterned" aria-hidden="true">
+  <div class="wrap"><span class="ln"></span><span class="medal">C</span><span class="txt"><span class="name">Christea Décorations</span><span class="role">Habiller la salle aux couleurs de l'invitation</span></span><span class="medal">C</span><span class="ln"></span></div>
+</div>
 
 <section id="deco" style="background:var(--velvet)">
   <div class="wrap split">
@@ -654,27 +808,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       </ul>
       <div class="cta"><a class="btn btn-gold" href="#commander" id="toDeco">Demander un devis décoration</a></div>
     </div>
-    <div class="seal">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#E6C48E" stroke-opacity=".6"/><circle cx="100" cy="100" r="86" fill="none" stroke="#E6C48E" stroke-opacity=".35" stroke-dasharray="2 6"/><g fill="#E6C48E"><circle cx="100" cy="4" r="3"/><circle cx="196" cy="100" r="3"/><circle cx="100" cy="196" r="3"/><circle cx="4" cy="100" r="3"/></g></svg>
-      <p>Réalisé avec<b>Adora</b>Décor</p>
+    <div class="deco-studio">
+      <div class="board" id="board" aria-live="polite">
+        <div class="arch2" aria-hidden="true"></div>
+        <ul id="sw"></ul>
+        <p id="boardTxt">Les couleurs de l'invitation, reprises sur l'arche, les tables et les fleurs.</p>
+      </div>
+      <div class="palettes" role="group" aria-label="Choisir un thème de couleurs">
+        <span class="pal-t">Essayez un thème</span>
+        <div id="pals"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="apropos" >
-  <div class="wrap about">
+<section id="apropos" class="patterned">
+  <div class="wrap about-grid">
+  <div class="about">
     <p class="eyebrow">À propos</p>
     <h2 class="h2">Christea Services, <em>à Cotonou.</em></h2>
     <p class="lede">Christea Services est une entreprise de services de communication basée à Cotonou, fondée et dirigée par Ashley ATIGLI. Elle regroupe trois services, Christea Invitations, Christea Visuels et Christea Décorations, et proposera d'autres services au fil de son développement.</p>
     <p class="lede">Notre manière de travailler : des créations sur mesure, des échanges simples sur WhatsApp, et des solutions pensées pour nos réalités, des langues locales aux paiements par Mobile Money.</p>
   </div>
+  <figure class="sign">
+    <span class="sign-m" aria-hidden="true">C</span>
+    <figcaption><b>Ashley ATIGLI</b><span>Fondatrice et CEO de Christea Services</span></figcaption>
+  </figure>
+</div>
 </section>
 
-<section id="partenaire">
+<section id="partenaire" style="background:var(--velvet)">
   <div class="wrap partner">
     <div class="seal">
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#E6C48E" stroke-opacity=".6"/><circle cx="100" cy="100" r="86" fill="none" stroke="#E6C48E" stroke-opacity=".35" stroke-dasharray="2 6"/><g fill="#E6C48E"><circle cx="100" cy="4" r="3"/><circle cx="196" cy="100" r="3"/><circle cx="100" cy="196" r="3"/><circle cx="4" cy="100" r="3"/></g></svg>
-      <p>Nos partenaires<b>Mawulolo</b>&amp; Adora Décor</p>
+      <p>Un seul interlocuteur<b>Christea</b>et ses partenaires</p>
     </div>
     <div>
       <p class="eyebrow">Nos partenaires</p>
@@ -690,20 +857,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </section>
 
-<section id="etapes" style="background:var(--velvet)">
+<section id="etapes" class="patterned">
   <div class="wrap">
     <p class="eyebrow">Comment commander</p>
-    <h2 class="h2">Votre invitation en <em>quatre étapes</em>.</h2>
+    <h2 class="h2">Votre projet en <em>quatre étapes</em>.</h2>
     <div class="steps">
-      <div class="step"><h3>Vous écrivez</h3><p>Date, lieu, thème et photos : vous nous envoyez les informations sur WhatsApp.</p></div>
-      <div class="step"><h3>Nous créons</h3><p>Votre invitation animée et votre assistant sont préparés sur mesure.</p></div>
-      <div class="step"><h3>Vous validez</h3><p>Vous relisez et demandez les retouches avant tout envoi.</p></div>
-      <div class="step"><h3>Vous partagez</h3><p>Un lien à envoyer à vos invités : l'assistant s'occupe du reste.</p></div>
+      <div class="step"><h3>Vous écrivez</h3><p>Votre besoin, la date, le lieu et vos idées : vous nous écrivez sur WhatsApp.</p></div>
+      <div class="step"><h3>Nous proposons</h3><p>Invitation, visuel ou décoration : nous préparons une proposition et un devis sur mesure.</p></div>
+      <div class="step"><h3>Vous validez</h3><p>Vous relisez, demandez vos retouches et réglez l'acompte.</p></div>
+      <div class="step"><h3>Nous livrons</h3><p>Fichiers, lien d'invitation ou salle décorée : vous recevez le résultat à la date prévue.</p></div>
     </div>
   </div>
 </section>
 
-<section id="faq">
+<section id="faq" style="background:var(--velvet)">
   <div class="wrap">
     <p class="eyebrow" style="justify-content:center">Questions fréquentes</p>
     <h2 class="h2" style="text-align:center">Vous vous demandez…</h2>
@@ -720,7 +887,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </section>
 
-<section id="commander" style="background:var(--velvet)">
+<section id="commander">
   <div class="wrap order">
     <div>
       <p class="eyebrow">Commander</p>
@@ -759,11 +926,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <span><b style="font-family:var(--script);font-size:26px;color:var(--champagne);font-weight:400">Christea</b> Services · Cotonou, Bénin</span>
-    <span>Ashley ATIGLI, CEO · Christea Invitations, Christea Visuels et Christea Décorations sont des services de Christea Services · Partenaires : Mawulolo Services Pro, Adora Décor</span>
+<a class="wa-float" href="https://wa.me/2290155736262" target="_blank" rel="noopener" aria-label="Écrire à Christea Services sur WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<footer class="patterned">
+  <div class="wrap foot">
+    <div class="f-brand">
+      <a class="logo" href="#accueil"><span class="mono">C</span><span><b>Christea</b><small>Services</small></span></a>
+      <p>Invitations, visuels et décoration pour vos événements et votre activité, à Cotonou et en ligne.</p>
+    </div>
+    <nav aria-label="Nos services"><b>Nos services</b><a href="#invitations">Christea Invitations</a><a href="#visuel">Christea Visuels</a><a href="#deco">Christea Décorations</a><a href="#tarifs">Tarifs des invitations</a></nav>
+    <div><b>Contact</b><a href="https://wa.me/2290155736262" target="_blank" rel="noopener">WhatsApp : +229 01 55 73 62 62</a><a href="mailto:esperatigli@gmail.com">esperatigli@gmail.com</a><span>Cotonou, Bénin</span></div>
+    <div><b>Partenaires</b><span>Mawulolo Services Pro</span><span>Adora Décor</span></div>
   </div>
+  <div class="wrap legal"><span>© 2026 Christea Services. Tous droits réservés.</span><span>Ashley ATIGLI, CEO</span></div>
 </footer>
 
 <script>
@@ -870,7 +1045,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   $('#combo').addEventListener('click',()=>{ fill(); const m=$('#oMsg'); if(!m.value.includes('Mawulolo')) m.value=(m.value?m.value+'\n':'')+'Je souhaite une offre complète : invitation, décoration avec Adora Décor et organisation avec Mawulolo Services Pro.'; });
   fill();
 
-  {const dc=document.getElementById('toDeco');if(dc)dc.addEventListener('click',()=>{$('#oType').value='Christea Décorations (décoration d\'événement)';$('#oOffer').value='Sur devis';});}
+  {const dc=document.getElementById('toDeco');if(dc)dc.addEventListener('click',()=>{$('#oType').value='Christea Décorations (décoration d\'événement)';$('#oOffer').value='Sur devis';const m=$('#oMsg');const line='Thème de décoration souhaité : '+PAL[palCur].n;m.value=m.value.replace(/^Thème de décoration souhaité : .*$/m,'').trim();m.value=(m.value?m.value+'\n':'')+line;});}
   {const v=document.getElementById('toVisuel');if(v)v.addEventListener('click',()=>{const o=$('#oType');o.value='Christea Visuels (affiche, flyer, statut, carte)';$('#oOffer').value='Sur devis';});}
   $('#f').addEventListener('submit',e=>{
     e.preventDefault();
@@ -893,6 +1068,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     try{ await navigator.clipboard.writeText($('#txt').textContent); $('#copied').textContent='Message copié. Collez-le dans WhatsApp au +229 01 55 73 62 62.'; }
     catch(_){ $('#copied').textContent='La copie automatique est bloquée ici : sélectionnez le texte du message pour le copier.'; }
   });
+
+  /* ---------- Thèmes de décoration ---------- */
+  const PAL=[
+    {n:'Bordeaux et or',c:[['#8C1C3A','Bordeaux'],['#E6C48E','Or champagne'],['#F2C6C2','Rose poudré'],['#F8EFE6','Ivoire']],a2:'#4A1020'},
+    {n:'Vert sauge et ivoire',c:[['#7E9A7A','Vert sauge'],['#D9C08A','Or doux'],['#F8EFE6','Ivoire'],['#3F5A45','Vert forêt']],a2:'#3F5A45'},
+    {n:'Bleu nuit et argent',c:[['#24305E','Bleu nuit'],['#C9CDD6','Argent'],['#8EA0C8','Bleu poudré'],['#F1EDE4','Blanc cassé']],a2:'#141B38'},
+    {n:'Rose et doré',c:[['#D98395','Rose'],['#D9AE6A','Doré'],['#F8E1DC','Rose pâle'],['#7A1630','Framboise']],a2:'#9C3F55'}
+  ];
+  let palCur=0;
+  const board=$('#board'), sw=$('#sw'), pals=$('#pals');
+  function paintPal(){
+    const t=PAL[palCur];
+    board.style.setProperty('--a1',t.c[0][0]); board.style.setProperty('--a2',t.a2);
+    board.style.setProperty('--g',t.c[1][0]); board.style.setProperty('--f',t.c[2][0]);
+    sw.innerHTML=t.c.map(([h,l])=>'<li><i style="background:'+h+'"></i>'+l+'</li>').join('');
+    $('#boardTxt').textContent='Thème « '+t.n+' » : les couleurs de l\u2019invitation, reprises sur l\u2019arche, les tables et les fleurs.';
+    pals.querySelectorAll('.pal').forEach((b,i)=>b.setAttribute('aria-pressed',i===palCur));
+  }
+  PAL.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='pal';b.innerHTML='<span aria-hidden="true">'+t.c.slice(0,3).map(c=>'<i style="background:'+c[0]+'"></i>').join('')+'</span>'+t.n;b.addEventListener('click',()=>{palCur=i;paintPal();});pals.appendChild(b);});
+  paintPal();
+
+  /* ---------- Menu mobile ---------- */
+  const burger=$('.burger'), menu=$('#menu');
+  burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');});
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Ouvrir le menu');}));
+
+  /* ---------- Rubrique active dans le menu ---------- */
+  if('IntersectionObserver' in window){
+    const navLinks=[...document.querySelectorAll('.links a')];
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); } }),{rootMargin:'-45% 0px -50% 0px'});
+    navLinks.forEach(a=>{const t=document.querySelector(a.getAttribute('href')); if(t) io.observe(t);});
+  }
 
   /* ---------- Paillettes dorées ---------- */
   const cv=$('#sparkles'), ctx=cv.getContext('2d');
