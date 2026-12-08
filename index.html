@@ -426,6 +426,11 @@ input[type=date]{color-scheme:dark}
 .duo div{border:1px solid var(--line);border-radius:16px;padding:18px}
 .duo b{font:600 20px/1.2 var(--display);display:block;margin-bottom:8px}
 .duo span{color:var(--mist);font-size:15px}
+.duo .plaque{display:grid;place-items:center;height:92px;border-radius:12px;margin-bottom:16px;overflow:hidden}
+.duo .pl-c{background:radial-gradient(circle,rgba(140,28,58,.55),var(--night) 75%);border:1px solid var(--line);font:58px/1 var(--script);color:var(--champagne);padding-top:12px}
+.duo .pl-w{background:#fff;padding:8px 10px}
+.duo .pl-w img{max-width:100%;max-height:74px;width:auto;height:auto;display:block}
+.duo .pl-a{background:linear-gradient(170deg,#F8EFE6,#EADBC4);font:clamp(24px,2.4vw,32px)/1 var(--script);white-space:nowrap;color:#8C1C3A;padding-top:8px}
 
 /* Étapes */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:54px;counter-reset:s}
@@ -846,11 +851,11 @@ footer{border-top:1px solid var(--line);padding:64px 0 100px;color:var(--mist);f
     <div>
       <p class="eyebrow">Nos partenaires</p>
       <h2 class="h2">De l'invitation <em>jusqu'au jour J.</em></h2>
-      <p class="lede">Avec nos partenaires, nous vous proposons une offre complète : vos invités sont informés par Christea, votre salle est décorée et votre événement est organisé.</p>
+      <p class="lede">Avec nos partenaires, nous vous proposons une offre complète : vos invités sont informés par Christea, votre salle est décorée, et votre événement est organisé de A à Z : matériel, service, traiteur et souvenirs.</p>
       <div class="duo trio">
-        <div><b>Christea Services</b><span>Invitations, visuels et coordination de la décoration.</span></div>
-        <div><b>Mawulolo Services Pro</b><span>Organisation d'événements.</span></div>
-        <div><b>Adora Décor</b><span>Décoration de cérémonies.</span></div>
+        <div><span class="plaque pl-c" aria-hidden="true">C</span><b>Christea Services</b><span>Invitations, visuels et coordination de la décoration.</span></div>
+        <div><span class="plaque pl-w"><img src="mawulolo.jpg" alt="Logo de Mawulolo Services Pro" width="480" height="258" loading="lazy"></span><b>Mawulolo Services Pro</b><span>Organisation complète, location de matériel, hôtesses et traiteur, faire-part et souvenirs personnalisés.</span></div>
+        <div><span class="plaque pl-a" aria-hidden="true">Adora Décor</span><b>Adora Décor</b><span>Décoration de cérémonies.</span></div>
       </div>
       <div class="cta"><a class="btn btn-gold" href="#commander" id="combo">Demander une offre complète</a></div>
     </div>
@@ -1042,7 +1047,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 100px;color:var(--mist);f
     quote();
   }
   ['#toOrder','#toPrice'].forEach(s=>$(s).addEventListener('click',fill));
-  $('#combo').addEventListener('click',()=>{ fill(); const m=$('#oMsg'); if(!m.value.includes('Mawulolo')) m.value=(m.value?m.value+'\n':'')+'Je souhaite une offre complète : invitation, décoration avec Adora Décor et organisation avec Mawulolo Services Pro.'; });
+  $('#combo').addEventListener('click',()=>{ fill(); const m=$('#oMsg'); if(!m.value.includes('Mawulolo')) m.value=(m.value?m.value+'\n':'')+'Je souhaite une offre complète : invitation, décoration avec Adora Décor, et organisation, matériel ou traiteur avec Mawulolo Services Pro.'; });
   fill();
 
   {const dc=document.getElementById('toDeco');if(dc)dc.addEventListener('click',()=>{$('#oType').value='Christea Décorations (décoration d\'événement)';$('#oOffer').value='Sur devis';const m=$('#oMsg');const line='Thème de décoration souhaité : '+PAL[palCur].n;m.value=m.value.replace(/^Thème de décoration souhaité : .*$/m,'').trim();m.value=(m.value?m.value+'\n':'')+line;});}
