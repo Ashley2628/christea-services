@@ -526,16 +526,30 @@ footer{border-top:1px solid var(--line);padding:64px 0 100px;color:var(--mist);f
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* Traduction automatique */
+.lang{display:flex;align-items:center}
+.lang .goog-te-gadget{font-size:0!important;color:transparent!important;line-height:1}
+.lang .goog-te-gadget>span{display:none!important}
+.lang .goog-te-combo{margin:0!important;background:rgba(20,7,12,.6);color:var(--mist);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:600 13px/1.2 inherit;font-family:inherit;max-width:132px;cursor:pointer}
+.lang .goog-te-combo:focus{outline:2px solid var(--champagne);outline-offset:2px}
+.lang .goog-te-combo option{background:#1a0a10;color:#fff}
+body{top:0!important}
+.goog-te-banner-frame,iframe.skiptranslate,.skiptranslate>iframe,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+@media(max-width:1100px){.lang{margin-left:auto}}
+@media(max-width:520px){.lang .goog-te-combo{max-width:96px;padding:7px 8px;font-size:12px}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#accueil"><span class="mono">C</span><span><b>Christea</b><small>Services</small></span></a>
+    <a class="logo notranslate" translate="no" href="#accueil"><span class="mono">C</span><span><b>Christea</b><small>Services</small></span></a>
     <nav class="links" id="menu" aria-label="Navigation principale">
       <a href="#pole">Services</a><a href="#invitations">Invitations</a><a href="#visuel">Visuels</a><a href="#tarifs">Tarifs</a><a href="#apropos">À propos</a><a href="#faq">Questions</a>
     </nav>
+    <div id="google_translate_element" class="lang notranslate" aria-label="Choisir la langue"></div>
     <a class="btn btn-gold" href="#commander">Nous écrire</a>
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -1082,5 +1096,28 @@ footer{border-top:1px solid var(--line);padding:64px 0 100px;color:var(--mist);f
   size(); draw(); addEventListener('resize',size);
 })();
 </script>
+<script>
+/* Traduction automatique : le site s'affiche dans la langue du visiteur, qui peut en changer à tout moment */
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({pageLanguage:'fr',autoDisplay:false},'google_translate_element');
+  var choisi=false; try{choisi=!!localStorage.getItem('christea-langue')}catch(e){}
+  document.addEventListener('change',function(e){
+    if(e.isTrusted&&e.target&&e.target.classList&&e.target.classList.contains('goog-te-combo')){try{localStorage.setItem('christea-langue',e.target.value||'fr')}catch(err){}}
+  });
+  if(choisi||/googtrans=/.test(document.cookie))return;
+  var l=(navigator.language||'fr').toLowerCase(),code=l.split('-')[0];
+  if(code==='zh')code=(l==='zh-tw'||l==='zh-hk')?'zh-TW':'zh-CN';
+  if(code==='he')code='iw';
+  if(code==='fr')return;
+  var n=0,t=setInterval(function(){
+    var c=document.querySelector('.goog-te-combo');
+    if(++n>40){clearInterval(t);return}
+    if(!c||c.options.length<2)return;
+    clearInterval(t);
+    for(var k=0;k<c.options.length;k++){if(c.options[k].value===code){c.value=code;c.dispatchEvent(new Event('change'));break}}
+  },250);
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </body>
 </html>
