@@ -450,7 +450,12 @@ input[type=date]{color-scheme:dark}
 .total b{font:600 40px/1 var(--display);color:var(--wine)}
 .summary small{display:block;color:#7A6064;font-size:13px;margin-bottom:18px}
 .summary .btn{width:100%}
-.eur{display:block;margin-top:4px;opacity:.8}
+.eur{display:block;margin-top:4px;opacity:.85}
+.fx{display:block;font:600 13px/1.3 var(--body);color:var(--mist);margin-top:6px;opacity:.9}
+.fx-s{display:block;font-size:11px;margin-top:2px;text-align:right}
+.fx:empty{display:none}
+.fxsel{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;opacity:.85}
+.fxsel select{border:1px solid #d9c3b6;border-radius:8px;padding:4px 6px;background:#fff;color:#5A3E44;font:600 12px var(--body);max-width:140px}
 .pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .pay span{font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;background:#EFE1D6;color:#5A3E44}
 
@@ -801,16 +806,16 @@ body{top:0!important}
     <div class="pricing">
       <div>
         <div class="plans">
-          <label class="plan"><input type="radio" name="plan" value="Essentielle" data-p="50000"><div class="pc"><h3>Essentielle</h3><p class="price num">50 000 <small>FCFA</small></p><ul><li>Invitation animée sur mesure</li><li>Lien de localisation</li><li>Formats WhatsApp et statut</li></ul></div></label>
-          <label class="plan"><span class="ribbon">LA PLUS CHOISIE</span><input type="radio" name="plan" value="Intelligente" data-p="100000" checked><div class="pc"><h3>Intelligente</h3><p class="price num">100 000 <small>FCFA</small></p><ul><li>Tout l'Essentielle</li><li>Assistant WhatsApp</li><li>Confirmations et rappels</li><li>Tableau de bord des invités</li></ul></div></label>
-          <label class="plan"><input type="radio" name="plan" value="Prestige" data-p="170000"><div class="pc"><h3>Prestige</h3><p class="price num">170 000 <small>FCFA</small></p><ul><li>Tout l'Intelligente</li><li>Message vocal en langue locale</li><li>Page web de l'événement</li><li>Album photos par QR code</li></ul></div></label>
+          <label class="plan"><input type="radio" name="plan" value="Essentielle" data-p="50000"><div class="pc"><h3>Essentielle</h3><p class="price num">50 000 <small>FCFA</small></p><span class="fx notranslate" data-xof="50000"></span><ul><li>Invitation animée sur mesure</li><li>Lien de localisation</li><li>Formats WhatsApp et statut</li></ul></div></label>
+          <label class="plan"><span class="ribbon">LA PLUS CHOISIE</span><input type="radio" name="plan" value="Intelligente" data-p="100000" checked><div class="pc"><h3>Intelligente</h3><p class="price num">100 000 <small>FCFA</small></p><span class="fx notranslate" data-xof="100000"></span><ul><li>Tout l'Essentielle</li><li>Assistant WhatsApp</li><li>Confirmations et rappels</li><li>Tableau de bord des invités</li></ul></div></label>
+          <label class="plan"><input type="radio" name="plan" value="Prestige" data-p="170000"><div class="pc"><h3>Prestige</h3><p class="price num">170 000 <small>FCFA</small></p><span class="fx notranslate" data-xof="170000"></span><ul><li>Tout l'Intelligente</li><li>Message vocal en langue locale</li><li>Page web de l'événement</li><li>Album photos par QR code</li></ul></div></label>
         </div>
         <div class="opts">
-          <label class="opt"><input type="checkbox" value="Entrée par QR code" data-p="7500"><div><b>Entrée par QR code</b><span>Contrôle des invités à l'entrée</span></div><strong class="num">+7 500 F</strong></label>
-          <label class="opt"><input type="checkbox" value="Plan de table" data-p="5000"><div><b>Plan de table</b><span>Chaque invité reçoit sa table</span></div><strong class="num">+5 000 F</strong></label>
-          <label class="opt"><input type="checkbox" value="Livre d'or vocal" data-p="7500"><div><b>Livre d'or vocal</b><span>Les messages de vos invités</span></div><strong class="num">+7 500 F</strong></label>
-          <label class="opt"><input type="checkbox" value="Lien de contribution" data-p="3000"><div><b>Lien de contribution</b><span>Cadeaux et cotisations</span></div><strong class="num">+3 000 F</strong></label>
-          <label class="opt"><input type="checkbox" value="Remerciements" data-p="5000"><div><b>Remerciements</b><span>Un message pour chaque invité</span></div><strong class="num">+5 000 F</strong></label>
+          <label class="opt"><input type="checkbox" value="Entrée par QR code" data-p="7500"><div><b>Entrée par QR code</b><span>Contrôle des invités à l'entrée</span></div><strong class="num">+7 500 F<span class="fx fx-s notranslate" data-xof="7500"></span></strong></label>
+          <label class="opt"><input type="checkbox" value="Plan de table" data-p="5000"><div><b>Plan de table</b><span>Chaque invité reçoit sa table</span></div><strong class="num">+5 000 F<span class="fx fx-s notranslate" data-xof="5000"></span></strong></label>
+          <label class="opt"><input type="checkbox" value="Livre d'or vocal" data-p="7500"><div><b>Livre d'or vocal</b><span>Les messages de vos invités</span></div><strong class="num">+7 500 F<span class="fx fx-s notranslate" data-xof="7500"></span></strong></label>
+          <label class="opt"><input type="checkbox" value="Lien de contribution" data-p="3000"><div><b>Lien de contribution</b><span>Cadeaux et cotisations</span></div><strong class="num">+3 000 F<span class="fx fx-s notranslate" data-xof="3000"></span></strong></label>
+          <label class="opt"><input type="checkbox" value="Remerciements" data-p="5000"><div><b>Remerciements</b><span>Un message pour chaque invité</span></div><strong class="num">+5 000 F<span class="fx fx-s notranslate" data-xof="5000"></span></strong></label>
           <label class="opt"><input type="checkbox" value="Cartes papier avec QR" data-p="0"><div><b>Cartes papier avec QR</b><span>Pour les aînés</span></div><strong>Sur devis</strong></label>
         </div>
       </div>
@@ -819,7 +824,8 @@ body{top:0!important}
         <ul id="lines"></ul>
         <div class="total"><span>Total</span><b class="num" id="total">100 000 F</b></div>
         <small id="devisNote">Prix en francs CFA, par événement.</small>
-        <small id="eur" class="eur">≈ 152,45 € (1 € = 655,957 FCFA)</small>
+        <small id="eur" class="eur notranslate"></small>
+        <label class="fxsel notranslate"><span>Afficher aussi en</span> <select id="fxSel" aria-label="Devise d'affichage"></select></label>
         <a class="btn btn-gold" href="#commander" id="toOrder" style="background:linear-gradient(135deg,#9C2F45,#6E1530);color:#F8EFE6">Commander cette offre</a>
         <div class="pay"><span>MTN MoMo</span><span>Moov Money</span><span>Espèces</span><span>Transfert international</span></div>
       </aside>
@@ -887,7 +893,7 @@ body{top:0!important}
       <details><summary>Que deviennent les numéros de mes invités ?</summary><p>Ils servent uniquement à votre événement. Ils ne sont jamais revendus ni utilisés à d'autres fins.</p></details>
       <details><summary>Combien coûte une affiche ou une carte de visite ?</summary><p>Le prix dépend du support et du nombre de déclinaisons. Décrivez votre besoin dans le formulaire : nous vous répondons avec un devis sur WhatsApp.</p></details>
       <details><summary>Comment payer ?</summary><p>Au Bénin : par MTN MoMo, Moov Money ou en espèces. Depuis l'étranger : par un service de transfert d'argent international (Western Union, WorldRemit, Xoom…), vers notre numéro Mobile Money ou en retrait. Dans tous les cas : un acompte à la commande, le solde à la livraison.</p></details>
-      <details><summary>Je suis à l'étranger, quel est le prix dans ma monnaie ?</summary><p>Nos prix sont fixés en francs CFA. Le franc CFA a un taux fixe avec l'euro (1 € = 655,957 FCFA) : le devis affiche donc l'équivalent en euros. Pour une autre monnaie, écrivez-nous sur WhatsApp et nous vous indiquerons le montant.</p></details>
+      <details><summary>Je suis à l'étranger, quel est le prix dans ma monnaie ?</summary><p>Nos prix sont fixés en francs CFA. Le site affiche automatiquement l'équivalent dans la monnaie de votre pays, et vous pouvez en choisir une autre sous le devis. Le franc CFA a un taux fixe avec l'euro (1 € = 655,957 FCFA) ; pour les autres monnaies, le montant est indicatif et calculé au taux du jour.</p></details>
     </div>
   </div>
 </section>
@@ -1031,7 +1037,7 @@ body{top:0!important}
     opts.filter(o=>o.checked).forEach(o=>{ const v=+o.dataset.p; total+=v; chosen.push(o.value); if(!v) quoteOnly=true; li+='<li><span>'+o.value+'</span><span class="num">'+(v?'+'+fmt(v):'sur devis')+'</span></li>'; });
     $('#lines').innerHTML = li;
     $('#total').textContent = fmt(total);
-    $('#eur').textContent = '≈ '+(total/655.957).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' € (1 € = 655,957 FCFA)';
+    $('#eur').dataset.xof = total; if(window.christeaFx) window.christeaFx.render();
     $('#devisNote').textContent = quoteOnly ? 'Hors cartes papier, chiffrées sur devis.' : 'Prix en francs CFA, par événement.';
     offerText = 'Formule '+p.value+(chosen.length?' + '+chosen.join(', '):'')+' · Total estimé : '+fmt(total)+(quoteOnly?' (+ cartes sur devis)':'');
     $('#oOffer').value = offerText;
@@ -1098,6 +1104,66 @@ body{top:0!important}
     if(!reduce) requestAnimationFrame(draw);
   }
   size(); draw(); addEventListener('resize',size);
+})();
+</script>
+<script>
+/* Conversion automatique des prix dans la monnaie du visiteur (pays déduit de la langue de son appareil) */
+(function(){
+  var PEG=655.957; /* 1 EUR = 655,957 FCFA, taux fixe */
+  var EURO='AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK MC AD SM VA ME XK GP MQ GF RE YT PM BL MF'.split(' ');
+  var XOF='BJ BF CI GW ML NE SN TG'.split(' ');
+  var XAF='CM CF TD CG GQ GA'.split(' ');
+  var MAP={US:'USD',CA:'CAD',GB:'GBP',CH:'CHF',LI:'CHF',NG:'NGN',GH:'GHS',MA:'MAD',DZ:'DZD',TN:'TND',EG:'EGP',KE:'KES',ZA:'ZAR',
+    CD:'CDF',RW:'RWF',BI:'BIF',GN:'GNF',MG:'MGA',MU:'MUR',KM:'KMF',DJ:'DJF',MR:'MRU',CV:'CVE',LR:'LRD',SL:'SLE',GM:'GMD',ET:'ETB',UG:'UGX',TZ:'TZS',
+    AO:'AOA',MZ:'MZN',ZM:'ZMW',ZW:'USD',BR:'BRL',MX:'MXN',AR:'ARS',CO:'COP',CL:'CLP',PE:'PEN',HT:'HTG',DO:'DOP',CN:'CNY',HK:'HKD',TW:'TWD',JP:'JPY',
+    KR:'KRW',IN:'INR',PK:'PKR',BD:'BDT',ID:'IDR',MY:'MYR',SG:'SGD',TH:'THB',VN:'VND',PH:'PHP',AU:'AUD',NZ:'NZD',RU:'RUB',UA:'UAH',TR:'TRY',
+    PL:'PLN',CZ:'CZK',HU:'HUF',RO:'RON',BG:'BGN',SE:'SEK',NO:'NOK',DK:'DKK',IS:'ISK',IL:'ILS',SA:'SAR',AE:'AED',QA:'QAR',KW:'KWD',LB:'LBP',JO:'JOD'};
+  var LIST=['XOF','EUR','USD','GBP','CAD','CHF','XAF','NGN','GHS','MAD','CNY','JPY','INR','BRL','AED','ZAR','KES'];
+  function region(){
+    var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'fr']);
+    for(var i=0;i<langs.length;i++){var m=/[-_]([A-Za-z]{2})\b/.exec(langs[i]);if(m)return m[1].toUpperCase()}
+    try{return new Intl.Locale(langs[0]).maximize().region||''}catch(e){return ''}
+  }
+  function guess(){
+    var r=region();
+    if(XOF.indexOf(r)>=0)return 'XOF';
+    if(EURO.indexOf(r)>=0)return 'EUR';
+    if(XAF.indexOf(r)>=0)return 'XAF';
+    return MAP[r]||'USD';
+  }
+  var rates={EUR:1,XOF:PEG,XAF:PEG}, cur='XOF';
+  try{cur=localStorage.getItem('christea-devise')||guess()}catch(e){cur=guess()}
+  function loc(){return document.documentElement.lang&&document.documentElement.lang!=='fr'?document.documentElement.lang:(navigator.language||'fr-FR')}
+  function eff(){return cur==='XOF'?'XOF':(rates[cur]?cur:'EUR')}
+  function money(xof){
+    var c=eff(), r=rates[c];
+    var v=xof/PEG*r;
+    try{return new Intl.NumberFormat(loc(),{style:'currency',currency:c,maximumFractionDigits:v<100?2:0}).format(v)}catch(e){return Math.round(v)+' '+c}
+  }
+  function render(){
+    var show=cur!=='XOF';
+    document.querySelectorAll('.fx').forEach(function(el){el.textContent=show?'≈ '+money(+el.dataset.xof):''});
+    var e=document.getElementById('eur');
+    if(e)e.textContent=show&&e.dataset.xof?'≈ '+money(+e.dataset.xof)+(eff()==='EUR'?' (taux fixe : 1 € = 655,957 FCFA)':' (taux indicatif du jour)'):'';
+    var sel=document.getElementById('fxSel');
+    if(sel){
+      var codes=LIST.slice(); if(codes.indexOf(cur)<0)codes.splice(1,0,cur);
+      Object.keys(rates).sort().forEach(function(c){if(codes.indexOf(c)<0)codes.push(c)});
+      if(sel.options.length!==codes.length){sel.innerHTML=codes.map(function(c){return '<option value="'+c+'">'+(c==='XOF'?'FCFA uniquement':c)+'</option>'}).join('')}
+      sel.value=cur;
+    }
+  }
+  window.christeaFx={render:render};
+  document.addEventListener('change',function(e){
+    if(e.target&&e.target.id==='fxSel'){cur=e.target.value;try{localStorage.setItem('christea-devise',cur)}catch(err){}render()}
+  });
+  function apply(data){if(data&&data.rates){for(var k in data.rates)rates[k]=data.rates[k];rates.EUR=1;rates.XOF=PEG;rates.XAF=PEG}render()}
+  render();
+  var cached=null;try{cached=JSON.parse(localStorage.getItem('christea-taux')||'null')}catch(e){}
+  if(cached&&Date.now()-cached.t<12*3600e3){apply(cached.d);return}
+  fetch('https://open.er-api.com/v6/latest/EUR').then(function(r){return r.json()}).then(function(d){
+    if(d&&d.result==='success'){try{localStorage.setItem('christea-taux',JSON.stringify({t:Date.now(),d:{rates:d.rates}}))}catch(e){}apply(d)}
+  }).catch(function(){render()});
 })();
 </script>
 <script>
