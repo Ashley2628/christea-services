@@ -893,7 +893,7 @@ body{top:0!important}
       <details><summary>Que deviennent les numéros de mes invités ?</summary><p>Ils servent uniquement à votre événement. Ils ne sont jamais revendus ni utilisés à d'autres fins.</p></details>
       <details><summary>Combien coûte une affiche ou une carte de visite ?</summary><p>Le prix dépend du support et du nombre de déclinaisons. Décrivez votre besoin dans le formulaire : nous vous répondons avec un devis sur WhatsApp.</p></details>
       <details><summary>Comment payer ?</summary><p>Au Bénin : par MTN MoMo, Moov Money ou en espèces. Depuis l'étranger : par un service de transfert d'argent international (Western Union, WorldRemit, Xoom…), vers notre numéro Mobile Money ou en retrait. Dans tous les cas : un acompte à la commande, le solde à la livraison.</p></details>
-      <details><summary>Je suis à l'étranger, quel est le prix dans ma monnaie ?</summary><p>Nos prix sont fixés en francs CFA. Le site affiche automatiquement l'équivalent dans la monnaie de votre pays, et vous pouvez en choisir une autre sous le devis. Le franc CFA a un taux fixe avec l'euro (1 € = 655,957 FCFA) ; pour les autres monnaies, le montant est indicatif et calculé au taux du jour.</p></details>
+      <details><summary>Je suis à l'étranger, quel est le prix dans ma monnaie ?</summary><p>Nos prix sont fixés en francs CFA. Le site affiche automatiquement l'équivalent dans la monnaie de votre pays, et vous pouvez en choisir une autre sous le devis. Le franc CFA a un taux fixe avec l'euro (1 € = 655,957 FCFA) ; pour les autres monnaies, le montant est calculé au taux du jour, mis à jour automatiquement, avec une petite marge de 5 % qui couvre les variations de change entre la commande et le paiement.</p></details>
     </div>
   </div>
 </section>
@@ -1110,6 +1110,7 @@ body{top:0!important}
 /* Conversion automatique des prix dans la monnaie du visiteur (pays déduit de la langue de son appareil) */
 (function(){
   var PEG=655.957; /* 1 EUR = 655,957 FCFA, taux fixe */
+  var MARGE=0.05;
   var EURO='AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK MC AD SM VA ME XK GP MQ GF RE YT PM BL MF'.split(' ');
   var XOF='BJ BF CI GW ML NE SN TG'.split(' ');
   var XAF='CM CF TD CG GQ GA'.split(' ');
@@ -1138,13 +1139,15 @@ body{top:0!important}
   function money(xof){
     var c=eff(), r=rates[c];
     var v=xof/PEG*r;
-    try{return new Intl.NumberFormat(loc(),{style:'currency',currency:c,maximumFractionDigits:v<100?2:0}).format(v)}catch(e){return Math.round(v)+' '+c}
+    /* Marge de sécurité de 5 % contre les variations de change pour les monnaies à taux flottant, puis arrondi vers le haut */
+    if(c!=='EUR'&&c!=='XOF'&&c!=='XAF'){v*=1+MARGE;var st=v<100?1:v<1000?5:v<10000?10:Math.pow(10,Math.floor(Math.log10(v))-2);v=Math.ceil(v/st)*st}
+    try{return new Intl.NumberFormat(loc(),{style:'currency',currency:c,maximumFractionDigits:(c==='EUR'&&v<100)?2:0}).format(v)}catch(e){return Math.round(v)+' '+c}
   }
   function render(){
     var show=cur!=='XOF';
     document.querySelectorAll('.fx').forEach(function(el){el.textContent=show?'≈ '+money(+el.dataset.xof):''});
     var e=document.getElementById('eur');
-    if(e)e.textContent=show&&e.dataset.xof?'≈ '+money(+e.dataset.xof)+(eff()==='EUR'?' (taux fixe : 1 € = 655,957 FCFA)':' (taux indicatif du jour)'):'';
+    if(e)e.textContent=show&&e.dataset.xof?'≈ '+money(+e.dataset.xof)+(eff()==='EUR'?' (taux fixe : 1 € = 655,957 FCFA)':' (taux du jour, marge de change incluse)'):'';
     var sel=document.getElementById('fxSel');
     if(sel){
       var codes=LIST.slice(); if(codes.indexOf(cur)<0)codes.splice(1,0,cur);
